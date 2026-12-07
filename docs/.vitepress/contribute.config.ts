@@ -182,7 +182,7 @@ export const contributeConfig: ContributeConfig = {
   externalFormUrl: '',
   issueTemplateEdit: 'content-edit.yml',
   issueTemplateNew: 'new-article.yml',
-  campuses: ['通用', '龙湖东校区', '龙湖西校区', '交通路校区', '合肥高等研究院'],
+  campuses: ['通用', '龙湖东校区', '龙湖西校区', '合肥高等研究院'],
   submissionTypes: ['纠错勘误', '补充校内信息', '新增攻略'],
   sections,
   pages,
