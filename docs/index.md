@@ -35,7 +35,7 @@ features:
     linkText: 进入研学篇
   - icon: 📈
     title: 专业与跨界路线
-    details: 会计考证、金融数据、法学法考、AI 跨界与秋招考公，按四年节奏讲透取舍。
+    details: 会计考证、金融数据、法学法考、外语新传、AI 跨界与秋招考公，按四年节奏讲透取舍。
     link: /路线篇/
     linkText: 探索路线篇
   - icon: 🎓
