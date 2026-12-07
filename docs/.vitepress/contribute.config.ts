@@ -155,6 +155,7 @@ const sections: ContributeSection[] = [
       { title: '食在安财', path: '/生活篇/食在安财' },
       { title: '龙湖周边与蚌埠出行', path: '/生活篇/龙湖周边与蚌埠出行' },
       { title: '宿舍与两校区生活', path: '/生活篇/宿舍与两校区生活' },
+      { title: '校园办事与奖助指南', path: '/生活篇/校园办事与奖助指南' },
     ],
   },
   {

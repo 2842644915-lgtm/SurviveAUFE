@@ -52,7 +52,7 @@
   display: none !important;
 }
 
-/* 顶栏紧凑防溢出与对齐（覆盖 1024px–1440px 与 390px 移动端） */
+/* 顶栏紧凑防溢出与对齐（覆盖 1024px~1440px 与 390px 移动端） */
 .VPNavBar .content-body {
   min-width: 0;
   gap: 2px;
