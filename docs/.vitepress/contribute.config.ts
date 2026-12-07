@@ -35,7 +35,6 @@ const sections: ContributeSection[] = [
       { title: '前言导读', path: '/前言/' },
       { title: '笔者的话', path: '/前言/笔者的话' },
       { title: '创作者说', path: '/前言/创作者说' },
-      { title: '作者长文：学习、科研与自我重构', path: '/前言/学习科研与自我重构' },
       { title: '贡献指南', path: '/前言/贡献指南' },
       { title: '内容征集', path: '/前言/征集' },
     ],
@@ -47,6 +46,7 @@ const sections: ContributeSection[] = [
     pages: [
       { title: '人生篇概览', path: '/人生篇/' },
       { title: '关于安财', path: '/人生篇/关于安财' },
+      { title: '学习、科研与自我重构（李不陋）', path: '/人生篇/学习科研与自我重构' },
       { title: '你想要成为什么样的人', path: '/人生篇/你想要成为什么样的人' },
       { title: '种一棵树', path: '/人生篇/种一棵树' },
       { title: '接受失败', path: '/人生篇/接受失败' },
