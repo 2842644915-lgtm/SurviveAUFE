@@ -1,15 +1,17 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
-import { useData, useRoute } from 'vitepress'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { useData, useRoute, withBase } from 'vitepress'
 import giscusConfig from '../../giscus.config'
 
-const { isDark } = useData()
+const { frontmatter, isDark } = useData()
 const route = useRoute()
 const containerRef = ref<HTMLElement | null>(null)
 
 const isEnabled = computed(() =>
   Boolean(
-    giscusConfig.enabled &&
+    frontmatter.value.comment !== false &&
+      frontmatter.value.layout !== 'home' &&
+      giscusConfig.enabled &&
       giscusConfig.repo.trim() &&
       giscusConfig.repoId.trim() &&
       giscusConfig.categoryId.trim()
@@ -17,12 +19,13 @@ const isEnabled = computed(() =>
 )
 
 const giscusTheme = computed(() => (isDark.value ? 'dark' : 'light'))
+const workbenchHref = computed(() => withBase('/前言/投稿工作台'))
 
 function mountGiscus() {
-  if (!isEnabled.value || !containerRef.value) return
-
+  if (!containerRef.value) return
   const container = containerRef.value
   container.innerHTML = ''
+  if (!isEnabled.value) return
 
   const script = document.createElement('script')
   script.src = 'https://giscus.app/client.js'
@@ -61,10 +64,13 @@ onMounted(() => {
 })
 
 watch(
-  () => route.path,
-  () => {
-    if (isEnabled.value) {
+  [() => route.path, isEnabled],
+  async ([, enabled]) => {
+    await nextTick()
+    if (enabled) {
       mountGiscus()
+    } else if (containerRef.value) {
+      containerRef.value.innerHTML = ''
     }
   }
 )
@@ -76,6 +82,14 @@ watch(giscusTheme, (theme) => {
 
 <template>
   <section v-if="isEnabled" class="giscus-comment-wrapper" aria-label="评论区">
+    <div class="giscus-comment-header">
+      <h2 class="giscus-comment-title">评论与补充 · Giscus</h2>
+      <p class="giscus-comment-hint">
+        需要 GitHub 账号登录；没有 GitHub 账号也可前往
+        <a :href="workbenchHref">投稿与纠错工作台</a>
+        免 Git 提交。
+      </p>
+    </div>
     <div ref="containerRef" class="giscus-container" />
   </section>
 </template>
@@ -85,5 +99,30 @@ watch(giscusTheme, (theme) => {
   margin-top: 2.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--vp-c-divider);
+}
+
+.giscus-comment-header {
+  margin-bottom: 1rem;
+}
+
+.giscus-comment-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.giscus-comment-hint {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}
+
+.giscus-comment-hint a {
+  color: var(--vp-c-brand-1);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 </style>

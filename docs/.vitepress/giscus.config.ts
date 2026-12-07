@@ -20,19 +20,17 @@ export interface GiscusConfig {
 }
 
 /**
- * SurviveAUFE 默认评论配置（默认关闭，确保仓库开箱即用不报错）。
+ * SurviveAUFE Giscus 评论配置（已接入 b1ue13e/SurviveAUFE Discussions）。
  *
- * 开启步骤：
- * 1. 在 GitHub 仓库开启 Discussions 并安装 Giscus App；
- * 2. 前往 https://giscus.app/zh-CN 生成 repoId 与 categoryId；
- * 3. 将下方对应字段填好，并把 enabled 改为 true 即可启用。
+ * 注：若评论区在页面上提示未安装 Giscus App，请仓库管理员前往
+ * https://github.com/apps/giscus 为 b1ue13e/SurviveAUFE 授权安装即可。
  */
 export const giscusConfig: GiscusConfig = {
-  enabled: false,
+  enabled: true,
   repo: 'b1ue13e/SurviveAUFE',
-  repoId: '',
+  repoId: 'R_kgDOWJvuIA',
   category: 'Announcements',
-  categoryId: '',
+  categoryId: 'DIC_kwDOWJvuIM4DM3dO',
   mapping: 'pathname',
   lang: 'zh-CN',
   reactionsEnabled: '1',

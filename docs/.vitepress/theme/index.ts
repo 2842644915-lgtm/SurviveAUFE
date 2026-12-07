@@ -8,6 +8,9 @@ import {
 } from '@nolebase/vitepress-plugin-enhanced-readabilities/client'
 import { defaultZhCNLocale } from '@nolebase/vitepress-plugin-enhanced-readabilities/locales'
 import '@nolebase/vitepress-plugin-enhanced-readabilities/client/style.css'
+import ThemeToggle from './components/ThemeToggle.vue'
+import DocContributeBar from './components/DocContributeBar.vue'
+import ContributeWorkbench from './components/ContributeWorkbench.vue'
 import GiscusComment from './components/GiscusComment.vue'
 import './style.css'
 
@@ -15,8 +18,12 @@ export default {
   extends: DefaultTheme,
   Layout() {
     return h(DefaultTheme.Layout, null, {
-      'nav-bar-content-after': () => h(NolebaseEnhancedReadabilitiesMenu),
+      'nav-bar-content-after': () => [
+        h(ThemeToggle),
+        h(NolebaseEnhancedReadabilitiesMenu),
+      ],
       'nav-screen-content-after': () => h(NolebaseEnhancedReadabilitiesScreenMenu),
+      'doc-footer-before': () => h(DocContributeBar),
       'doc-after': () => h(GiscusComment),
     })
   },
@@ -26,5 +33,6 @@ export default {
         'zh-CN': defaultZhCNLocale,
       },
     })
+    app.component('ContributeWorkbench', ContributeWorkbench)
   },
 } satisfies Theme

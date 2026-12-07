@@ -1,0 +1,129 @@
+name: PR Build & Security Check
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile || pnpm install
+
+      - name: Build with VitePress (dead links & template check)
+        run: pnpm build
+
+      - name: Security & privacy scan on changed Markdown files
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          node <<'EOF'
+          const { execFileSync } = require('node:child_process');
+          const fs = require('node:fs');
+
+          const baseRef = process.env.BASE_REF || 'main';
+          let raw = '';
+          try {
+            raw = execFileSync(
+              'git',
+              ['-c', 'core.quotepath=false', 'diff', '--name-only', '-z', '--diff-filter=ACMRT', `origin/${baseRef}...HEAD`],
+              { encoding: 'utf8' }
+            );
+          } catch {
+            raw = execFileSync(
+              'git',
+              ['-c', 'core.quotepath=false', 'diff', '--name-only', '-z', '--diff-filter=ACMRT', 'HEAD~1...HEAD'],
+              { encoding: 'utf8' }
+            );
+          }
+
+          const changedMd = raw
+            .split('\0')
+            .filter((file) => file && file.endsWith('.md') && fs.existsSync(file));
+
+          if (changedMd.length === 0) {
+            console.log('No added or modified Markdown files to scan.');
+            process.exit(0);
+          }
+
+          console.log(`Scanning ${changedMd.length} changed/added Markdown file(s):`);
+          for (const f of changedMd) console.log(` - ${f}`);
+
+          const rules = [
+            {
+              name: 'XSS_SCRIPT_TAG',
+              regex: /<script\b/gi,
+              message: '禁止在 Markdown 中嵌入 <script> 标签',
+              mask: (m) => m,
+            },
+            {
+              name: 'XSS_JAVASCRIPT_URI',
+              regex: /javascript\s*:/gi,
+              message: '禁止使用 javascript: 协议链接',
+              mask: (m) => m,
+            },
+            {
+              name: 'UNMASKED_PHONE_NUMBER',
+              regex: /(?<!\d)1[3-9]\d{9}(?!\d)/g,
+              message: '检测到疑似未脱敏的 11 位个人手机号，请脱敏（如 138****0000）或移除后重试',
+              mask: (m) => `${m.slice(0, 3)}****${m.slice(7)}`,
+            },
+          ];
+
+          const violations = [];
+          for (const file of changedMd) {
+            const content = fs.readFileSync(file, 'utf8');
+            const lines = content.split(/\r?\n/);
+            lines.forEach((line, idx) => {
+              for (const rule of rules) {
+                rule.regex.lastIndex = 0;
+                let match;
+                while ((match = rule.regex.exec(line)) !== null) {
+                  violations.push({
+                    file,
+                    line: idx + 1,
+                    rule: rule.name,
+                    sample: rule.mask(match[0]),
+                    message: rule.message,
+                  });
+                }
+              }
+            });
+          }
+
+          if (violations.length > 0) {
+            console.error('\n❌ PR 安全与隐私门禁拦截到以下问题：');
+            for (const v of violations) {
+              console.error(`- [${v.rule}] ${v.file}:${v.line} (${v.sample}) -> ${v.message}`);
+            }
+            console.error('\n请清理或脱敏上述内容后重新推送。');
+            process.exit(1);
+          }
+
+          console.log('✅ Markdown 安全与隐私门禁检查通过。');
+          EOF

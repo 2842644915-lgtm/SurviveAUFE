@@ -1,0 +1,89 @@
+name: 新增投稿 / 经验分享
+description: 为 SurviveAUFE 投稿新的专题攻略、学院就读体验、路线复盘或校园指南
+title: "[新增投稿] "
+labels:
+  - community-submission
+  - 新增投稿
+  - 待审核
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎为 **SurviveAUFE** 贡献全新文章或经验复盘！如果你更希望使用带实时预览与脱敏检查的可视化表单，也可以前往站内「[投稿与纠错工作台](https://b1ue13e.github.io/SurviveAUFE/前言/投稿工作台)」。
+
+  - type: dropdown
+    id: section
+    attributes:
+      label: 所属栏目
+      description: 请选择最契合本文主题的一级栏目（10 大栏目）。
+      options:
+        - 前言
+        - 人生篇
+        - 入学篇
+        - 研学篇
+        - 路线篇
+        - 保研篇
+        - 考研篇
+        - 备考篇
+        - 生活篇
+        - 社团篇
+    validations:
+      required: true
+
+  - type: input
+    id: article_title
+    attributes:
+      label: 建议文章标题
+      description: 请填写清晰、具体且便于学弟学妹检索的标题。
+      placeholder: 例如：金融学院培养方案与选课实测建议
+    validations:
+      required: true
+
+  - type: dropdown
+    id: campus
+    attributes:
+      label: 适用校区
+      description: 请选择文章主要适用的校区范围。
+      options:
+        - 全校区通用
+        - 龙湖东校区
+        - 龙湖西校区
+        - 交通路校区
+        - 合肥高等研究院
+      default: 0
+    validations:
+      required: true
+
+  - type: textarea
+    id: content
+    attributes:
+      label: 正文内容
+      description: 支持 Markdown 语法。请区分客观校规/数据与个人主观体验，并避免贴出私人手机号、微信号等个人敏感信息。
+      placeholder: |
+        ## 适用人群与背景
+
+        ## 核心经验与实用信息
+
+        ## 避坑提醒与补充参考
+    validations:
+      required: true
+
+  - type: input
+    id: attribution
+    attributes:
+      label: 署名偏好与核实时间（选填）
+      description: 可填写希望展示的作者署名及撰写/核实时间（如：匿名 / 2026年秋季）。
+      placeholder: 你的昵称（或匿名） · 2026-12
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 隐私与开源协议确认
+      description: 提交前请逐项确认以下条款：
+      options:
+        - label: 我已确认稿件不含他人私人手机号、身份证号、未经授权的个人隐私信息、未核实谣言或机构广告。
+          required: true
+        - label: 我确认投稿内容为本人原创或已获得合法共享授权，并同意按本仓库 MIT License 开源协议公开发布。
+          required: true

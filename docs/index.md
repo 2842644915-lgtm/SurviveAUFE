@@ -16,8 +16,8 @@ hero:
       text: 内容征集
       link: ./前言/征集
     - theme: alt
-      text: 参与贡献
-      link: ./前言/贡献指南
+      text: 免 Git 投稿
+      link: ./前言/投稿工作台
     - theme: alt
       text: 新生快问快答
       link: ./入学篇/快问快答

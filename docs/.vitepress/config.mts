@@ -42,15 +42,31 @@ export default defineConfig({
 
     nav: [
       { text: '前言', link: '/前言/' },
-      { text: '人生篇', link: '/人生篇/' },
-      { text: '入学篇', link: '/入学篇/' },
-      { text: '研学篇', link: '/研学篇/' },
-      { text: '路线篇', link: '/路线篇/' },
-      { text: '保研篇', link: '/保研篇/' },
-      { text: '考研篇', link: '/考研篇/' },
-      { text: '备考篇', link: '/备考篇/' },
-      { text: '生活篇', link: '/生活篇/' },
-      { text: '社团篇', link: '/社团篇/' },
+      {
+        text: '校园生活',
+        items: [
+          { text: '入学篇', link: '/入学篇/' },
+          { text: '生活篇', link: '/生活篇/' },
+          { text: '社团篇', link: '/社团篇/' },
+          { text: '人生篇', link: '/人生篇/' },
+        ],
+      },
+      {
+        text: '学业路线',
+        items: [
+          { text: '研学篇', link: '/研学篇/' },
+          { text: '路线篇', link: '/路线篇/' },
+        ],
+      },
+      {
+        text: '升学备考',
+        items: [
+          { text: '保研篇', link: '/保研篇/' },
+          { text: '考研篇', link: '/考研篇/' },
+          { text: '备考篇', link: '/备考篇/' },
+        ],
+      },
+      { text: '我要投稿', link: '/前言/投稿工作台' },
     ],
 
     sidebar: [
@@ -63,6 +79,7 @@ export default defineConfig({
           { text: '创作者说', link: '/前言/创作者说' },
           { text: '贡献指南', link: '/前言/贡献指南' },
           { text: '征集', link: '/前言/征集' },
+          { text: '投稿与纠错工作台', link: '/前言/投稿工作台' },
         ],
       },
       {
@@ -236,7 +253,7 @@ export default defineConfig({
 
     editLink: {
       pattern: 'https://github.com/b1ue13e/SurviveAUFE/edit/main/docs/:path',
-      text: '在 GitHub 上编辑此页',
+      text: '在 GitHub 上直接编辑此页（适合熟悉 Git）',
     },
 
     lastUpdated: {

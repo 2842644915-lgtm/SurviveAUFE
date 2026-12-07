@@ -1,6 +1,6 @@
 /**
  * SurviveAUFE 主题样式：安财校色体系（安财蓝 + 暖琥珀金）
- * 兼顾亮/暗模式对比度与 Nolebase 阅读增强插件兼容
+ * 兼顾亮/暗模式对比度、顶栏防溢出、Hero 平衡断行与 Nolebase 阅读增强兼容
  */
 
 :root {
@@ -42,7 +42,131 @@
 
   --vp-custom-block-tip-border: rgba(126, 192, 255, 0.35);
   --vp-custom-block-tip-text: #9CD0FF;
-  --vp-custom-block-tip-bg: rgba(90, 169, 244, 0.08);
+  --vp-custom-block-tip-bg: rgba(90, 169, 244, 0.09);
+}
+
+/* 隐藏 VitePress 默认低对比度主题开关，由全尺寸高对比 ThemeToggle 接管 */
+.VPNavBarAppearance,
+.VPNavBarExtra .appearance,
+.VPNavBarExtra .group:has(.appearance) {
+  display: none !important;
+}
+
+/* 顶栏紧凑防溢出与对齐（覆盖 1024px–1440px 与 390px 移动端） */
+.VPNavBar .content-body {
+  min-width: 0;
+  gap: 2px;
+}
+
+.VPNavBarMenu {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+@media (min-width: 768px) and (max-width: 1360px) {
+  .VPNavBarMenuLink,
+  .VPNavBarMenuGroup .button {
+    padding: 0 10px;
+    font-size: 13.5px;
+  }
+
+  .VPNavBar.has-sidebar .content {
+    padding-right: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .VPNavBar .wrapper {
+    padding: 0 8px 0 12px;
+  }
+
+  .VPNavBar .content {
+    min-width: 0;
+  }
+
+  .VPNavBar .content-body {
+    column-gap: 2px;
+    min-width: 0;
+  }
+
+  .VPNavBarTitle .title {
+    font-size: 15px;
+  }
+
+  .VPNavBarTitle .logo {
+    margin-right: 6px;
+  }
+
+  .VPNavBarHamburger {
+    width: 36px !important;
+    flex-shrink: 0;
+  }
+
+  .VPNavBarSearch .DocSearch-Button {
+    width: 36px;
+    padding: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .VPNavBar .wrapper {
+    padding: 0 6px 0 10px;
+  }
+
+  .VPNavBarTitle .title {
+    font-size: 14px;
+  }
+
+  .VPNavBarSearch .DocSearch-Button {
+    width: 32px;
+    padding: 0;
+  }
+}
+
+/* 导航下拉菜单（Flyout / VPMenu）亮暗对比度与质感优化 */
+.VPMenu {
+  border: 1px solid var(--vp-c-divider);
+  box-shadow: 0 12px 32px rgba(11, 79, 138, 0.12);
+}
+
+.dark .VPMenu {
+  background-color: #161B24;
+  border-color: rgba(126, 192, 255, 0.22);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+}
+
+.VPMenuLink .link:hover {
+  color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-brand-soft);
+}
+
+/* 首页 Hero 排版与防孤行断行优化 */
+.VPHero .text {
+  text-wrap: balance;
+  max-width: 100%;
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+@media (min-width: 640px) {
+  .VPHero .text {
+    max-width: 592px;
+    font-size: 40px;
+    line-height: 1.24;
+  }
+}
+
+@media (min-width: 960px) {
+  .VPHero .text {
+    max-width: 620px;
+    font-size: clamp(2.25rem, 3.35vw, 2.95rem);
+    line-height: 1.24;
+  }
+}
+
+.VPHero .tagline {
+  letter-spacing: 0.01em;
+  text-wrap: balance;
 }
 
 /* 按钮在亮/暗模式下的文字对比度保障 */
@@ -59,7 +183,7 @@
 }
 
 .dark .VPButton.brand {
-  border-color: var(--vp-c-brand-2);
+  border-color: #2A82D0;
   background-color: #1366B0;
   color: #ffffff;
 }
@@ -68,11 +192,6 @@
   border-color: var(--vp-c-brand-1);
   background-color: #1F79CA;
   color: #ffffff;
-}
-
-/* 首页 Hero 副标题与标语微调 */
-.VPHero .tagline {
-  letter-spacing: 0.01em;
 }
 
 /* 首页特征卡片质感增强 */
@@ -95,6 +214,22 @@
 
 .VPFeatures .VPFeature .icon {
   background-color: var(--vp-c-brand-soft);
+}
+
+/* 自定义提示块细节优化 */
+.vp-doc .custom-block.tip {
+  border-color: var(--vp-custom-block-tip-border);
+  background-color: var(--vp-custom-block-tip-bg);
+}
+
+.vp-doc .custom-block.warning {
+  border-color: rgba(212, 136, 42, 0.4);
+  background-color: rgba(212, 136, 42, 0.08);
+}
+
+.dark .vp-doc .custom-block.warning {
+  border-color: rgba(243, 184, 85, 0.35);
+  background-color: rgba(243, 184, 85, 0.09);
 }
 
 /* 文档正文阅读排版优化（不覆盖 Nolebase 宽度变量） */
@@ -136,4 +271,5 @@
 .VPNavBar .VPNolebaseEnhancedReadabilitiesMenu {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
