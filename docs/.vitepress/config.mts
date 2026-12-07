@@ -93,6 +93,7 @@ export default defineConfig({
           { text: '接受失败', link: '/人生篇/接受失败' },
           { text: '开源精神', link: '/人生篇/开源精神' },
           { text: '提问的智慧', link: '/人生篇/提问的智慧' },
+          { text: '恋爱指南', link: '/人生篇/恋爱指南' },
         ],
       },
       {

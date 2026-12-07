@@ -51,6 +51,7 @@ const sections: ContributeSection[] = [
       { title: '接受失败', path: '/人生篇/接受失败' },
       { title: '开源精神', path: '/人生篇/开源精神' },
       { title: '提问的智慧', path: '/人生篇/提问的智慧' },
+      { title: '恋爱指南', path: '/人生篇/恋爱指南' },
     ],
   },
   {
