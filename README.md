@@ -31,7 +31,7 @@ pnpm preview
 站点内置零外部 npm 依赖的 [Giscus](https://giscus.app/zh-CN) 评论组件，并已完成仓库侧配置：
 
 - **仓库配置就绪**：目标仓库 `b1ue13e/SurviveAUFE` 已开启 GitHub Discussions，并在 `docs/.vitepress/giscus.config.ts` 中配置真实 `repoId`（`R_kgDOWJvuIA`）、分类 `Announcements`（`categoryId: DIC_kwDOWJvuIM4DM3dO`）及 `enabled: true`。
-- **当前 App 安装状态**：接口检查显示 Giscus GitHub App 尚未在 `b1ue13e/SurviveAUFE` 上完成授权安装（`giscus.app/api/discussions` 返回 `403`）。仓库管理员前往 [github.com/apps/giscus](https://github.com/apps/giscus) 为本仓库完成授权后，全站文档底部评论区即可正常加载。
+- **当前 App 安装状态**：[Giscus GitHub App](https://github.com/apps/giscus) 已在 `b1ue13e/SurviveAUFE` 上完成授权安装，`giscus.app` 接口工作正常，全站文档底部评论区可正常加载（若基于 Fork 或新仓库独立部署，请前往上述链接为新仓库授权并更新 `giscus.config.ts` 参数）。
 
 ## GitHub Pages 部署
 

@@ -20,10 +20,11 @@ export interface GiscusConfig {
 }
 
 /**
- * SurviveAUFE Giscus 评论配置（已接入 b1ue13e/SurviveAUFE Discussions）。
+ * SurviveAUFE Giscus 评论配置（已接入 b1ue13e/SurviveAUFE Discussions，
+ * 且已完成 Giscus GitHub App 授权，全站评论区已启用）。
  *
- * 注：若评论区在页面上提示未安装 Giscus App，请仓库管理员前往
- * https://github.com/apps/giscus 为 b1ue13e/SurviveAUFE 授权安装即可。
+ * 注：若将站点部署至新仓库或 Fork 仓库，请前往
+ * https://github.com/apps/giscus 为目标仓库授权安装并同步更新下方参数。
  */
 export const giscusConfig: GiscusConfig = {
   enabled: true,
