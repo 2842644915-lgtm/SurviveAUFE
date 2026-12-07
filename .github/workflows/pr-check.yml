@@ -38,6 +38,54 @@ jobs:
       - name: Build with VitePress (dead links & template check)
         run: pnpm build
 
+      - name: Check built HTML for unparsed Markdown bold delimiters
+        run: |
+          python3 - <<'EOF'
+          import glob, os
+          from html.parser import HTMLParser
+
+          class MainText(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.skip = 0
+                  self.in_main = False
+                  self.depth = 0
+                  self.chunks = []
+              def handle_starttag(self, tag, attrs):
+                  cls = dict(attrs).get('class', '')
+                  if tag == 'main' or 'vp-doc' in cls:
+                      if not self.in_main:
+                          self.in_main = True
+                          self.depth = 1
+                      else:
+                          self.depth += 1
+                  elif self.in_main:
+                      self.depth += 1
+                  if tag in ('script', 'style', 'code', 'pre'):
+                      self.skip += 1
+              def handle_endtag(self, tag):
+                  if tag in ('script', 'style', 'code', 'pre') and self.skip > 0:
+                      self.skip -= 1
+                  if self.in_main:
+                      self.depth -= 1
+                      if self.depth <= 0:
+                          self.in_main = False
+              def handle_data(self, data):
+                  if self.in_main and self.skip == 0:
+                      self.chunks.append(data)
+
+          hits = []
+          for f in sorted(glob.glob('docs/.vitepress/dist/**/*.html', recursive=True)):
+              p = MainText()
+              p.feed(open(f, encoding='utf-8').read())
+              if '**' in ''.join(p.chunks):
+                  hits.append(f)
+          if hits:
+              print('Unparsed ** found in:', hits)
+              raise SystemExit(1)
+          print('Zero unparsed ** in built HTML.')
+          EOF
+
       - name: Security & privacy scan on changed Markdown files
         env:
           BASE_REF: ${{ github.base_ref }}
