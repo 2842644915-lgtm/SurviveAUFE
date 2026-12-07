@@ -85,9 +85,9 @@ watch(giscusTheme, (theme) => {
     <div class="giscus-comment-header">
       <h2 class="giscus-comment-title">评论与补充 · Giscus</h2>
       <p class="giscus-comment-hint">
-        需要 GitHub 账号登录；没有 GitHub 账号也可前往
+        支持使用 GitHub 账号直接留言；没有 GitHub 账号也没关系，前往
         <a :href="workbenchHref">投稿与纠错工作台</a>
-        免 Git 提交。
+        一样可以免 Git 提交。
       </p>
     </div>
     <div ref="containerRef" class="giscus-container" />

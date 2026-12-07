@@ -9,7 +9,7 @@ export default defineConfig({
   ignoreDeadLinks: false,
 
   title: 'SurviveAUFE',
-  description: '安徽财经大学生存指南——更适合安财学子的生存指南。',
+  description: '安徽财经大学生存指南：更适合安财学子的生存指南。',
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/SurviveAUFE/favicon.svg' }],

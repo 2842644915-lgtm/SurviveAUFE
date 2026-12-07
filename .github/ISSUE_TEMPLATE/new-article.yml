@@ -9,7 +9,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        欢迎为 **SurviveAUFE** 贡献全新文章或经验复盘！如果你更希望使用带实时预览与脱敏检查的可视化表单，也可以前往站内「[投稿与纠错工作台](https://b1ue13e.github.io/SurviveAUFE/前言/投稿工作台)」。
+        欢迎为 **SurviveAUFE** 写一篇新文章或经验分享！如果你更习惯带实时预览与隐私自查的可视化页面，也可以直接前往站内「[投稿与纠错工作台](https://b1ue13e.github.io/SurviveAUFE/前言/投稿工作台)」。
 
   - type: dropdown
     id: section

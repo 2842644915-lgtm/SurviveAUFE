@@ -41,17 +41,17 @@ pnpm preview
 2. 推送代码到 `main` 分支（或手动触发 `Deploy VitePress site to Pages` 工作流），Actions 将自动使用 Node 22 与 pnpm 构建 `docs/.vitepress/dist` 并发布。
 3. 如使用非根路径子目录仓库名（而非 `<username>.github.io` 根域名），请同步调整 `docs/.vitepress/config.mts` 中的 `base` 字段。
 
-## 参与贡献与门禁机制
+## 参与贡献与自动检查
 
-欢迎安财各校区、各学院的同学和校友共同完善本指南。无论你是否熟悉 Git，都可以选择适合自己的方式参与：
+欢迎安财各校区、各学院的同学和校友共同完善本指南。无论你是否熟悉 Git，都可以选一种顺手的方式参与：
 
 ### 方式一：免 Git 站内投稿工作台（推荐）
 
-不熟悉 Git 或暂时没有 GitHub 账号的同学，可以直接使用站内「[投稿与纠错工作台](https://b1ue13e.github.io/SurviveAUFE/前言/投稿工作台)」：
+不熟悉 Git 或暂时没有 GitHub 账号的同学，可以直接打开站内「[投稿与纠错工作台](https://b1ue13e.github.io/SurviveAUFE/前言/投稿工作台)」：
 
-- **零门槛提交流程**：支持纠错勘误、补充信息与新增攻略，提供纯前端安全预览与敏感信息检测（拦截恶意脚本与未脱敏手机号/身份证号）。
-- **多种免 Git 投递渠道**：支持一键生成规范邮件并直发至 `ljylikezmn999@gmail.com`、一键复制标准投稿包，或一键生成并跳转至 GitHub 预填审核单（Issue Form）。
-- **GitHub Issue 结构化审核**：仓库 `.github/ISSUE_TEMPLATE/` 内置「内容纠错 / 信息补充」与「新增投稿 / 经验分享」表单，提交后会自动标记 `community-submission`、`待审核` 等审核标签，经维护者核实后合并。
+- **站内可视化填表**：支持纠错勘误、补充校内信息与新增攻略，提供纯文本安全预览，并在本地拦截脚本片段及未打码手机号、身份证号。
+- **三种免 Git 提交方式**：支持一键生成规范邮件并直发至 `ljylikezmn999@gmail.com`、一键复制标准投稿包，或一键跳转至 GitHub 预填审核单（Issue Form）。
+- **GitHub Issue 结构化审核**：仓库 `.github/ISSUE_TEMPLATE/` 内置「内容纠错 / 信息补充」与「新增投稿 / 经验分享」表单，提交后会自动标记 `community-submission`、`待审核` 等标签，经维护同学核实后合并。
 
 ### 方式二：通过 GitHub 提交 Pull Request
 
@@ -60,7 +60,7 @@ pnpm preview
 3. 本地运行 `pnpm dev` 或 `pnpm build` 确认无死链与构建报错。
 4. 提交清晰的 Commit 并发起 Pull Request。
 
-### PR 自动构建与脱敏门禁
+### PR 自动构建与隐私检查
 
 仓库已启用 `.github/workflows/pr-check.yml`，所有向 `main` 分支发起的 Pull Request 均会自动执行以下检查：
 

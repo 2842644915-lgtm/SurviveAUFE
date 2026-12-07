@@ -474,7 +474,7 @@ async function handleSendEmail() {
       type: copied ? 'warn' : 'info',
       text: copied
         ? '投稿内容较长，已自动为您复制！请在打开的邮件正文里按 Ctrl+V 粘贴后发送'
-        : `投稿内容较长，请手动复制正文或点击“一键复制标准投稿包”后发送至 ${contributeConfig.email}`,
+        : `投稿内容较长，请手动复制正文或点击「一键复制标准投稿包」后发送至 ${contributeConfig.email}`,
     }
     const shortMailto = `mailto:${contributeConfig.email}?subject=${encodeURIComponent(
       emailSubject.value
@@ -487,7 +487,7 @@ async function handleSendEmail() {
 
   actionFeedback.value = {
     type: 'success',
-    text: `已唤起邮件客户端，收件人为 ${contributeConfig.email}。若浏览器未自动弹出邮件应用，请点击“一键复制标准投稿包”手动发送。`,
+    text: `已唤起邮件客户端，收件人为 ${contributeConfig.email}。若浏览器未自动弹出邮件应用，请点击「一键复制标准投稿包」手动发送。`,
   }
   window.location.href = fullMailto
 }
@@ -531,7 +531,7 @@ async function handleOpenGithubIssue() {
       type: copied ? 'warn' : 'info',
       text: copied
         ? '投稿内容较长，已自动为您复制！请在打开的 GitHub 审核单正文中按 Ctrl+V 粘贴后提交'
-        : '投稿内容较长，请先点击“一键复制标准投稿包”，再粘贴到打开的 GitHub 审核单中。',
+        : '投稿内容较长，请先点击「一键复制标准投稿包」，再粘贴到打开的 GitHub 审核单中。',
     }
     window.open(baseIssueUrl, '_blank', 'noopener,noreferrer')
     return
@@ -668,7 +668,7 @@ async function handleOpenGithubIssue() {
             type="text"
             maxlength="40"
             class="wb-control"
-            placeholder="留空则署名“匿名安财同学”"
+            placeholder="留空则署名「匿名安财同学」"
           />
         </div>
 
@@ -741,7 +741,7 @@ async function handleOpenGithubIssue() {
           </div>
         </div>
         <div v-else class="wb-alert is-ok">
-          已通过本地隐私与安全格式检测（未发现手机号、身份证号或脚本片段）。
+          本地检查通过：未发现手机号、身份证号或异常脚本。
         </div>
 
         <!-- 强制确认勾选 -->
@@ -754,7 +754,7 @@ async function handleOpenGithubIssue() {
 
         <!-- 三种免 Git 导出方式 -->
         <div class="wb-export-box">
-          <div class="wb-export-title">选择一种免 Git 提交方式</div>
+          <div class="wb-export-title">选一种顺手的方式发给我们</div>
           <p v-if="!canSubmit" class="wb-disabled-hint">
             当前不可提交：{{ disabledReason }}
           </p>
@@ -803,7 +803,7 @@ async function handleOpenGithubIssue() {
       <div class="wb-panel wb-preview" aria-label="效果预览区">
         <div class="wb-panel-header">
           <h2 class="wb-panel-title">2. 效果预览区</h2>
-          <span class="wb-safe-tag">纯文本安全渲染</span>
+          <span class="wb-safe-tag">纯文本防注入</span>
         </div>
 
         <div class="wb-meta-card">
@@ -837,8 +837,8 @@ async function handleOpenGithubIssue() {
 
         <div class="wb-preview-canvas">
           <p v-if="previewBlocks.length === 0" class="wb-preview-empty">
-            在左侧输入内容后，这里将实时展示排版预览。支持二级/三级标题、无序/有序列表、引用块与
-            <code>::: tip</code> 社区征集提示块，所有用户输入均按纯文本节点安全渲染。
+            在左边写下内容，这里会实时显示排版效果。支持二级、三级标题、无序和有序列表、引用块与
+            <code>::: tip</code> 社区征集提示块，所有输入都只做纯文本渲染。
           </p>
 
           <template v-for="(block, idx) in previewBlocks" :key="idx">

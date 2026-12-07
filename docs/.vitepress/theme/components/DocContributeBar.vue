@@ -70,17 +70,17 @@ const directMailUrl = computed(() => {
   <aside v-if="shouldShow" class="doc-contribute-bar" aria-label="快捷投稿与纠错">
     <div class="doc-contribute-copy">
       <div class="doc-contribute-heading">
-        <span class="doc-contribute-badge">共建入口</span>
-        <span class="doc-contribute-title">发现过时信息或想补充本页细节？</span>
+        <span class="doc-contribute-badge">一起完善</span>
+        <span class="doc-contribute-title">发现信息过时了，或者有更准的实测补充？</span>
       </div>
       <p class="doc-contribute-note">
-        所有投稿经维护者人工审核后合并，确保真实与安全
+        不用懂 Git 也能直接提交，所有投稿都会由维护同学人工核实后再上线。
       </p>
     </div>
 
     <div class="doc-contribute-actions">
       <a class="doc-contribute-btn is-primary" :href="workbenchUrl">
-        纠错 / 补充本页（无需懂 Git）
+        纠错 / 补充本页（免 Git）
       </a>
       <a class="doc-contribute-btn is-secondary" :href="directMailUrl">
         发邮件直接投稿
