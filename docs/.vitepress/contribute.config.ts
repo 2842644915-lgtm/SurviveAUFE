@@ -35,6 +35,7 @@ const sections: ContributeSection[] = [
       { title: '前言导读', path: '/前言/' },
       { title: '笔者的话', path: '/前言/笔者的话' },
       { title: '创作者说', path: '/前言/创作者说' },
+      { title: '作者长文：学习、科研与自我重构', path: '/前言/学习科研与自我重构' },
       { title: '贡献指南', path: '/前言/贡献指南' },
       { title: '内容征集', path: '/前言/征集' },
     ],

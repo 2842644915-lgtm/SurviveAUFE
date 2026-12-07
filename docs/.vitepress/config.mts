@@ -77,6 +77,7 @@ export default defineConfig({
         items: [
           { text: '笔者的话', link: '/前言/笔者的话' },
           { text: '创作者说', link: '/前言/创作者说' },
+          { text: '作者长文：学习、科研与自我重构', link: '/前言/学习科研与自我重构' },
           { text: '贡献指南', link: '/前言/贡献指南' },
           { text: '征集', link: '/前言/征集' },
           { text: '投稿与纠错工作台', link: '/前言/投稿工作台' },
