@@ -23,20 +23,6 @@ export default defineConfig({
     math: true,
   },
 
-  vite: {
-    optimizeDeps: {
-      exclude: [
-        '@nolebase/vitepress-plugin-enhanced-readabilities/client',
-        'vitepress',
-      ],
-    },
-    ssr: {
-      noExternal: [
-        '@nolebase/vitepress-plugin-enhanced-readabilities',
-      ],
-    },
-  },
-
   themeConfig: {
     logo: '/logo.svg',
 
