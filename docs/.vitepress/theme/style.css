@@ -1,0 +1,139 @@
+/**
+ * SurviveAUFE 主题样式：安财校色体系（安财蓝 + 暖琥珀金）
+ * 兼顾亮/暗模式对比度与 Nolebase 阅读增强插件兼容
+ */
+
+:root {
+  /* 品牌主色：安财蓝 */
+  --vp-c-brand-1: #0B4F8A;
+  --vp-c-brand-2: #1366B0;
+  --vp-c-brand-3: #2A82D0;
+  --vp-c-brand-soft: rgba(19, 102, 176, 0.14);
+
+  /* 辅助强调色：暖琥珀金 */
+  --aufe-gold-1: #D4882A;
+  --aufe-gold-soft: rgba(212, 136, 42, 0.14);
+
+  /* 首页 Hero 视觉 */
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #0B4F8A 20%, #1366B0 58%, #D4882A 100%);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, rgba(11, 79, 138, 0.34) 42%, rgba(212, 136, 42, 0.3) 58%);
+  --vp-home-hero-image-filter: blur(56px);
+
+  /* 自定义提示容器 */
+  --vp-custom-block-tip-border: rgba(19, 102, 176, 0.35);
+  --vp-custom-block-tip-text: #0B4F8A;
+  --vp-custom-block-tip-bg: rgba(19, 102, 176, 0.06);
+}
+
+.dark {
+  /* 暗色模式提亮品牌蓝，保证正文链接与按钮文本对比度 */
+  --vp-c-brand-1: #7EC0FF;
+  --vp-c-brand-2: #5AA9F4;
+  --vp-c-brand-3: #2A82D0;
+  --vp-c-brand-soft: rgba(90, 169, 244, 0.18);
+
+  --aufe-gold-1: #F3B855;
+  --aufe-gold-soft: rgba(243, 184, 85, 0.16);
+
+  --vp-home-hero-name-background: linear-gradient(120deg, #7EC0FF 18%, #5AA9F4 56%, #F3B855 100%);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, rgba(90, 169, 244, 0.32) 42%, rgba(243, 184, 85, 0.28) 58%);
+  --vp-home-hero-image-filter: blur(60px);
+
+  --vp-custom-block-tip-border: rgba(126, 192, 255, 0.35);
+  --vp-custom-block-tip-text: #9CD0FF;
+  --vp-custom-block-tip-bg: rgba(90, 169, 244, 0.08);
+}
+
+/* 按钮在亮/暗模式下的文字对比度保障 */
+.VPButton.brand {
+  border-color: var(--vp-c-brand-2);
+  background-color: var(--vp-c-brand-2);
+  color: #ffffff;
+}
+
+.VPButton.brand:hover {
+  border-color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-brand-1);
+  color: #ffffff;
+}
+
+.dark .VPButton.brand {
+  border-color: var(--vp-c-brand-2);
+  background-color: #1366B0;
+  color: #ffffff;
+}
+
+.dark .VPButton.brand:hover {
+  border-color: var(--vp-c-brand-1);
+  background-color: #1F79CA;
+  color: #ffffff;
+}
+
+/* 首页 Hero 副标题与标语微调 */
+.VPHero .tagline {
+  letter-spacing: 0.01em;
+}
+
+/* 首页特征卡片质感增强 */
+.VPFeatures .VPFeature {
+  border: 1px solid var(--vp-c-divider);
+  background-color: var(--vp-c-bg-soft);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.VPFeatures .VPFeature:hover {
+  transform: translateY(-2px);
+  border-color: var(--vp-c-brand-2);
+  box-shadow: 0 8px 24px rgba(11, 79, 138, 0.09);
+}
+
+.dark .VPFeatures .VPFeature:hover {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.VPFeatures .VPFeature .icon {
+  background-color: var(--vp-c-brand-soft);
+}
+
+/* 文档正文阅读排版优化（不覆盖 Nolebase 宽度变量） */
+.vp-doc {
+  line-height: 1.78;
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3 {
+  letter-spacing: -0.01em;
+}
+
+.vp-doc h2 {
+  border-top-color: var(--vp-c-divider);
+}
+
+.vp-doc blockquote {
+  border-left: 3px solid var(--aufe-gold-1);
+  background-color: var(--aufe-gold-soft);
+  padding: 0.6rem 1rem;
+  border-radius: 0 6px 6px 0;
+}
+
+.vp-doc a {
+  text-underline-offset: 3px;
+}
+
+/* 数学公式溢出保护 */
+.vp-doc mjx-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.25rem 0;
+}
+
+/* Nolebase 阅读增强菜单在导航栏的对齐微调 */
+.VPNavBarMenu + .VPNolebaseEnhancedReadabilitiesMenu,
+.VPNavBar .VPNolebaseEnhancedReadabilitiesMenu {
+  display: flex;
+  align-items: center;
+}

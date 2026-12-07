@@ -1,0 +1,271 @@
+import { defineConfig } from 'vitepress'
+
+export default defineConfig({
+  lang: 'zh-CN',
+  base: '/',
+  appearance: true,
+  cleanUrls: true,
+  lastUpdated: true,
+  ignoreDeadLinks: false,
+
+  title: 'SurviveAUFE',
+  description: '安徽财经大学生存指南——更适合安财学子的生存指南。',
+
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    ['meta', { name: 'theme-color', content: '#0B4F8A' }],
+  ],
+
+  markdown: {
+    image: {
+      lazyLoading: true,
+    },
+    math: true,
+  },
+
+  vite: {
+    optimizeDeps: {
+      exclude: [
+        '@nolebase/vitepress-plugin-enhanced-readabilities/client',
+        'vitepress',
+      ],
+    },
+    ssr: {
+      noExternal: [
+        '@nolebase/vitepress-plugin-enhanced-readabilities',
+      ],
+    },
+  },
+
+  themeConfig: {
+    logo: '/logo.svg',
+
+    nav: [
+      { text: '前言', link: '/前言/' },
+      { text: '人生篇', link: '/人生篇/' },
+      { text: '入学篇', link: '/入学篇/' },
+      { text: '研学篇', link: '/研学篇/' },
+      { text: '路线篇', link: '/路线篇/' },
+      { text: '保研篇', link: '/保研篇/' },
+      { text: '考研篇', link: '/考研篇/' },
+      { text: '备考篇', link: '/备考篇/' },
+      { text: '生活篇', link: '/生活篇/' },
+      { text: '社团篇', link: '/社团篇/' },
+    ],
+
+    sidebar: [
+      {
+        text: '前言',
+        link: '/前言/',
+        collapsed: false,
+        items: [
+          { text: '笔者的话', link: '/前言/笔者的话' },
+          { text: '创作者说', link: '/前言/创作者说' },
+          { text: '贡献指南', link: '/前言/贡献指南' },
+          { text: '征集', link: '/前言/征集' },
+        ],
+      },
+      {
+        text: '人生篇',
+        link: '/人生篇/',
+        collapsed: true,
+        items: [
+          { text: '关于安财', link: '/人生篇/关于安财' },
+          { text: '你想要成为什么样的人', link: '/人生篇/你想要成为什么样的人' },
+          { text: '种一棵树', link: '/人生篇/种一棵树' },
+          { text: '接受失败', link: '/人生篇/接受失败' },
+          { text: '开源精神', link: '/人生篇/开源精神' },
+          { text: '提问的智慧', link: '/人生篇/提问的智慧' },
+          { text: '关于入党', link: '/人生篇/关于入党' },
+        ],
+      },
+      {
+        text: '入学篇',
+        link: '/入学篇/',
+        collapsed: true,
+        items: [
+          { text: '学生群', link: '/入学篇/学生群' },
+          { text: '开学携带的东西', link: '/入学篇/开学携带的东西' },
+          { text: '报到相关', link: '/入学篇/报到相关' },
+          { text: '推荐与不推荐做的事情', link: '/入学篇/推荐与不推荐做的事情' },
+          { text: '入学摸底与分班', link: '/入学篇/入学摸底与分班' },
+          { text: '快问快答', link: '/入学篇/快问快答' },
+        ],
+      },
+      {
+        text: '研学篇',
+        link: '/研学篇/',
+        collapsed: true,
+        items: [
+          { text: '课程的分类', link: '/研学篇/课程的分类' },
+          { text: '转专业与辅修双学位', link: '/研学篇/转专业与辅修双学位' },
+          { text: '学习的定位与自学目标', link: '/研学篇/学习的定位与自学目标' },
+          { text: '教材与拓展阅读', link: '/研学篇/教材与拓展阅读' },
+          { text: '规划你的时间', link: '/研学篇/规划你的时间' },
+          { text: '记笔记是一种正反馈', link: '/研学篇/记笔记是一种正反馈' },
+          {
+            text: '竞赛与科研',
+            link: '/研学篇/竞赛与科研/',
+            collapsed: true,
+            items: [
+              { text: '识破竞赛真面目', link: '/研学篇/竞赛与科研/识破竞赛真面目' },
+              { text: '认识竞赛的价值', link: '/研学篇/竞赛与科研/认识竞赛的价值' },
+              { text: '推荐参与的竞赛', link: '/研学篇/竞赛与科研/推荐参与的竞赛' },
+              { text: '为了什么而科研', link: '/研学篇/竞赛与科研/为了什么而科研' },
+              { text: '科研节奏与选择', link: '/研学篇/竞赛与科研/科研节奏与选择' },
+            ],
+          },
+        ],
+      },
+      {
+        text: '路线篇',
+        link: '/路线篇/',
+        collapsed: true,
+        items: [
+          {
+            text: '财经会计与考证路线',
+            link: '/路线篇/财经会计与考证路线/',
+            collapsed: true,
+            items: [
+              { text: '专业核心基础', link: '/路线篇/财经会计与考证路线/专业核心基础' },
+              { text: '考证与实务进阶', link: '/路线篇/财经会计与考证路线/考证与实务进阶' },
+            ],
+          },
+          {
+            text: '金融与数据分析路线',
+            link: '/路线篇/金融与数据分析路线/',
+            collapsed: true,
+            items: [
+              { text: '数理与计量基础', link: '/路线篇/金融与数据分析路线/数理与计量基础' },
+              { text: '金融工具与量化入门', link: '/路线篇/金融与数据分析路线/金融工具与量化入门' },
+            ],
+          },
+          {
+            text: '人工智能与计算机跨界路线',
+            link: '/路线篇/人工智能与计算机跨界路线/',
+            collapsed: true,
+            items: [
+              { text: '数学与编程基础', link: '/路线篇/人工智能与计算机跨界路线/数学与编程基础' },
+              { text: '深度学习与大模型实践', link: '/路线篇/人工智能与计算机跨界路线/深度学习与大模型实践' },
+            ],
+          },
+          {
+            text: '就业与考公秋招路线',
+            link: '/路线篇/就业与考公秋招路线/',
+            collapsed: true,
+            items: [
+              { text: '实习与简历准备', link: '/路线篇/就业与考公秋招路线/实习与简历准备' },
+              { text: '秋招银行四大国企与考公', link: '/路线篇/就业与考公秋招路线/秋招银行四大国企与考公' },
+            ],
+          },
+        ],
+      },
+      {
+        text: '保研篇',
+        link: '/保研篇/',
+        collapsed: true,
+        items: [
+          { text: '概念辨析', link: '/保研篇/概念辨析' },
+          { text: '推免资格获取', link: '/保研篇/推免资格获取' },
+          { text: '成绩是保研的基石', link: '/保研篇/成绩是保研的基石' },
+          { text: '竞赛是加分的来源', link: '/保研篇/竞赛是加分的来源' },
+          { text: '科研是核心竞争力', link: '/保研篇/科研是核心竞争力' },
+          { text: '保研外校与夏令营', link: '/保研篇/保研外校与夏令营' },
+        ],
+      },
+      {
+        text: '考研篇',
+        link: '/考研篇/',
+        collapsed: true,
+        items: [
+          { text: '择校与专业选择', link: '/考研篇/择校与专业选择' },
+          { text: '经管专硕与学硕备考节奏', link: '/考研篇/经管专硕与学硕备考节奏' },
+        ],
+      },
+      {
+        text: '备考篇',
+        link: '/备考篇/',
+        collapsed: true,
+        items: [
+          { text: '大学英语与四六级', link: '/备考篇/大学英语与四六级' },
+          { text: '经管数学与专业核心课', link: '/备考篇/经管数学与专业核心课' },
+          { text: '主流考证指南', link: '/备考篇/主流考证指南' },
+        ],
+      },
+      {
+        text: '生活篇',
+        link: '/生活篇/',
+        collapsed: true,
+        items: [
+          { text: '选课与教务指南', link: '/生活篇/选课与教务指南' },
+          { text: '食在安财', link: '/生活篇/食在安财' },
+          { text: '龙湖周边与蚌埠出行', link: '/生活篇/龙湖周边与蚌埠出行' },
+          { text: '宿舍与两校区生活', link: '/生活篇/宿舍与两校区生活' },
+        ],
+      },
+      {
+        text: '社团篇',
+        link: '/社团篇/',
+        collapsed: true,
+        items: [
+          { text: '学生组织与社团指南', link: '/社团篇/学生组织与社团指南' },
+        ],
+      },
+    ],
+
+    search: {
+      provider: 'local',
+      options: {
+        translations: {
+          button: {
+            buttonText: '搜索文档',
+            buttonAriaLabel: '搜索文档',
+          },
+          modal: {
+            noResultsText: '无法找到相关结果',
+            resetButtonTitle: '清除查询条件',
+            footer: {
+              selectText: '选择',
+              navigateText: '切换',
+              closeText: '关闭',
+            },
+          },
+        },
+      },
+    },
+
+    editLink: {
+      pattern: 'https://github.com/SurviveAUFE/SurviveAUFE.github.io/edit/main/docs/:path',
+      text: '在 GitHub 上编辑此页',
+    },
+
+    lastUpdated: {
+      text: '最后更新于',
+    },
+
+    docFooter: {
+      prev: '上一页',
+      next: '下一页',
+    },
+
+    outline: {
+      level: [2, 3],
+      label: '页面导航',
+    },
+
+    returnToTopLabel: '回到顶部',
+    sidebarMenuLabel: '菜单',
+    darkModeSwitchLabel: '主题',
+    lightModeSwitchTitle: '切换到浅色模式',
+    darkModeSwitchTitle: '切换到深色模式',
+
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/SurviveAUFE/SurviveAUFE.github.io' },
+    ],
+
+    footer: {
+      message: '基于 MIT 协议开源发布 · 致敬 SurviveXJTU 及高校开源生存指南社区',
+      copyright: 'Copyright © 2026 SurviveAUFE Contributors',
+    },
+  },
+})

@@ -1,0 +1,18 @@
+{
+  "name": "survive-aufe",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SurviveAUFE：安徽财经大学生存指南——更适合安财学子的生存指南。",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "@nolebase/vitepress-plugin-enhanced-readabilities": "^2.18.2",
+    "markdown-it-mathjax3": "^4.3.2",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.29"
+  }
+}
