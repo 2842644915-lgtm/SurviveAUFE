@@ -258,6 +258,10 @@
   text-underline-offset: 3px;
 }
 
+.vp-doc a:focus:not(:focus-visible) {
+  outline: none;
+}
+
 /* 数学公式溢出保护 */
 .vp-doc mjx-container {
   overflow-x: auto;
