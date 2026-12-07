@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   lang: 'zh-CN',
-  base: '/',
+  base: '/SurviveAUFE/',
   appearance: true,
   cleanUrls: true,
   lastUpdated: true,
@@ -12,7 +12,7 @@ export default defineConfig({
   description: '安徽财经大学生存指南——更适合安财学子的生存指南。',
 
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/SurviveAUFE/favicon.svg' }],
     ['meta', { name: 'theme-color', content: '#0B4F8A' }],
   ],
 
@@ -235,7 +235,7 @@ export default defineConfig({
     },
 
     editLink: {
-      pattern: 'https://github.com/SurviveAUFE/SurviveAUFE.github.io/edit/main/docs/:path',
+      pattern: 'https://github.com/b1ue13e/SurviveAUFE/edit/main/docs/:path',
       text: '在 GitHub 上编辑此页',
     },
 
@@ -260,7 +260,7 @@ export default defineConfig({
     darkModeSwitchTitle: '切换到深色模式',
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/SurviveAUFE/SurviveAUFE.github.io' },
+      { icon: 'github', link: 'https://github.com/b1ue13e/SurviveAUFE' },
     ],
 
     footer: {

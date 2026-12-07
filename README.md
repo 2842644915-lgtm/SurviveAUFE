@@ -5,6 +5,9 @@
 
 SurviveAUFE 是一个面向安徽财经大学（Anhui University of Finance and Economics, AUFE）新生与在校生的开源经验指南项目，覆盖入学报到、课程学习、竞赛科研、经管与跨界发展路线、保研考研、考证备考、校园生活与社团组织等内容。
 
+- 在线阅读：[https://b1ue13e.github.io/SurviveAUFE/](https://b1ue13e.github.io/SurviveAUFE/)
+- 代码仓库：[https://github.com/b1ue13e/SurviveAUFE](https://github.com/b1ue13e/SurviveAUFE)
+
 ## 本地开发与预览
 
 建议使用 Node.js 22+ 与 pnpm：

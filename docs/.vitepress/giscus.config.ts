@@ -29,7 +29,7 @@ export interface GiscusConfig {
  */
 export const giscusConfig: GiscusConfig = {
   enabled: false,
-  repo: 'SurviveAUFE/SurviveAUFE.github.io',
+  repo: 'b1ue13e/SurviveAUFE',
   repoId: '',
   category: 'Announcements',
   categoryId: '',
