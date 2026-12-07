@@ -3,7 +3,7 @@
 > **更适合安财学子的生存指南。**  
 > 诚信博学 · 知行统一 | Welcome to AUFE. 开源共建。
 
-SurviveAUFE 是一个面向安徽财经大学（Anhui University of Finance and Economics, AUFE）新生与在校生的开源经验指南项目，覆盖入学报到、课程学习、竞赛科研、经管与跨界发展路线、保研考研、考证备考、校园生活与社团组织等内容。
+SurviveAUFE 是一份面向安徽财经大学（Anhui University of Finance and Economics, AUFE）新生与在校生的开源经验指南。本项目部分通用篇章基于 MIT 协议开源项目 [SurviveXJTU](https://github.com/SurviveXJTU/SurviveXJTU.github.io)（AXi）适配改写，在此基础上结合安财校本实际编写经管、金融、会计、跨界与校园生活内容，并收录了李不陋关于 AI 协作与科研学习的原创长文（如「[当 AI 成为我的第二套认知系统](./docs/研学篇/当AI成为我的第二套认知系统.md)」「[如何读论文](./docs/研学篇/竞赛与科研/如何读论文.md)」「[你想要成为什么样的人](./docs/人生篇/你想要成为什么样的人.md)」）。
 
 - 在线阅读：[https://b1ue13e.github.io/SurviveAUFE/](https://b1ue13e.github.io/SurviveAUFE/)
 - 代码仓库：[https://github.com/b1ue13e/SurviveAUFE](https://github.com/b1ue13e/SurviveAUFE)
@@ -69,10 +69,13 @@ pnpm preview
 
 更详细的写作规范与征集方向，请参阅站内「[贡献指南](./docs/前言/贡献指南.md)」与「[征集](./docs/前言/征集.md)」。
 
-## 致敬
+## 致敬与版权说明
 
-本项目在结构编排与开源协作理念上深受 [SurviveXJTU](https://github.com/SurviveXJTU/SurviveXJTU.github.io) 以及高校开源生存指南社区（如 SurviveSJTU、USTC-CS-Guide 等）的启发，在此向先行者与所有愿意把经验留给后来者的高校学子致敬。
+本项目部分通用篇章适配自 MIT 协议开源项目 [SurviveXJTU](https://github.com/SurviveXJTU/SurviveXJTU.github.io)（AXi），同时向国内高校开源生存指南社区（如 SurviveSJTU、USTC-CS-Guide 等）致敬。
+
+- 原底本版权归属：`Copyright (c) 2023-present AXi / SurviveXJTU Contributors`
+- 改编及新增内容版权归属：`Copyright (c) 2026 SurviveAUFE Contributors / Junyu Li`
 
 ## License
 
-[MIT License](./LICENSE) © 2026 SurviveAUFE Contributors
+[MIT License](./LICENSE)

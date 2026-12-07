@@ -120,6 +120,7 @@ export default defineConfig({
           { text: '教材与拓展阅读', link: '/研学篇/教材与拓展阅读' },
           { text: '规划你的时间', link: '/研学篇/规划你的时间' },
           { text: '记笔记是一种正反馈', link: '/研学篇/记笔记是一种正反馈' },
+          { text: '当 AI 成为我的第二套认知系统', link: '/研学篇/当AI成为我的第二套认知系统' },
           {
             text: '竞赛与科研',
             link: '/研学篇/竞赛与科研/',
@@ -282,7 +283,7 @@ export default defineConfig({
     ],
 
     footer: {
-      message: '基于 MIT 协议开源发布 · 致敬 SurviveXJTU 及高校开源生存指南社区',
+      message: '基于 MIT 协议开源发布 · 部分通用篇章适配自 SurviveXJTU (AXi)',
       copyright: 'Copyright © 2026 SurviveAUFE Contributors',
     },
   },
