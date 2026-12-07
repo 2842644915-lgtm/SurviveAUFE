@@ -158,6 +158,13 @@ jobs:
             let i = 0;
             while (i < line.length) {
               if (line[i] === '`') {
+                let bsCount = 0;
+                for (let b = i - 1; b >= 0 && line[b] === '\\'; b -= 1) bsCount += 1;
+                if (bsCount % 2 === 1) {
+                  out += '`';
+                  i += 1;
+                  continue;
+                }
                 let tickLen = 0;
                 while (i + tickLen < line.length && line[i + tickLen] === '`') tickLen += 1;
                 let j = i + tickLen;
@@ -194,22 +201,26 @@ jobs:
             const inClosedFence = new Array(lines.length).fill(false);
             let openFence = null;
             for (let i = 0; i < lines.length; i += 1) {
-              const trimmed = lines[i].trim();
-              const match = trimmed.match(/^(```+|~~~+)/);
               if (!openFence) {
-                if (match) {
-                  openFence = { char: match[1][0], len: match[1].length, startIdx: i };
+                const openMatch = lines[i].match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+                if (openMatch) {
+                  const char = openMatch[1][0];
+                  const info = openMatch[2];
+                  if (char === '`' && info.includes('`')) continue;
+                  openFence = { char, len: openMatch[1].length, startIdx: i };
                 }
-              } else if (
-                match &&
-                match[1][0] === openFence.char &&
-                match[1].length >= openFence.len &&
-                trimmed.slice(match[1].length).trim() === ''
-              ) {
-                for (let k = openFence.startIdx; k <= i; k += 1) {
-                  inClosedFence[k] = true;
+              } else {
+                const closeMatch = lines[i].match(/^ {0,3}(`{3,}|~{3,})[ \t]*$/);
+                if (
+                  closeMatch &&
+                  closeMatch[1][0] === openFence.char &&
+                  closeMatch[1].length >= openFence.len
+                ) {
+                  for (let k = openFence.startIdx + 1; k < i; k += 1) {
+                    inClosedFence[k] = true;
+                  }
+                  openFence = null;
                 }
-                openFence = null;
               }
             }
             return inClosedFence;
