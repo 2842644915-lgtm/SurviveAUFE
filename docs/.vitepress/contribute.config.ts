@@ -52,6 +52,7 @@ const sections: ContributeSection[] = [
       { title: '开源精神', path: '/人生篇/开源精神' },
       { title: '提问的智慧', path: '/人生篇/提问的智慧' },
       { title: '恋爱指南', path: '/人生篇/恋爱指南' },
+      { title: '孤独、标签与勇敢', path: '/人生篇/孤独与勇敢' },
     ],
   },
   {

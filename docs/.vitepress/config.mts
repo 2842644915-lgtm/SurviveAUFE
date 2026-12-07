@@ -94,6 +94,7 @@ export default defineConfig({
           { text: '开源精神', link: '/人生篇/开源精神' },
           { text: '提问的智慧', link: '/人生篇/提问的智慧' },
           { text: '恋爱指南', link: '/人生篇/恋爱指南' },
+          { text: '孤独、标签与勇敢', link: '/人生篇/孤独与勇敢' },
         ],
       },
       {
