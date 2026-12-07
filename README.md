@@ -65,7 +65,8 @@ pnpm preview
 仓库已启用 `.github/workflows/pr-check.yml`，所有向 `main` 分支发起的 Pull Request 均会自动执行以下检查：
 
 1. **全站构建与死链校验**：自动运行 `pnpm install --frozen-lockfile || pnpm install` 与 `pnpm build`，拦截断链、错误站内路径及 Vue/Markdown 模板语法报错。
-2. **Markdown 安全与隐私扫描**：自动检查本次 PR 新增或改动的 `.md` 文件，若命中 `<script` 注入标签、`javascript:` 协议链接或疑似未脱敏的 11 位个人手机号，工作流将直接失败拦截并给出定位提示。
+2. **Markdown 安全与隐私扫描**：自动检查本次 PR 新增或改动的 `.md` 文件，若命中 `<script` 注入标签、`javascript:` 协议链接、疑似未脱敏的 11 位个人手机号或 18 位身份证号，工作流将直接失败拦截并给出定位提示。
+3. **目录与配置一致性校验**：自动校验 `docs/**/*.md` 与 `docs/.vitepress/config.mts` 侧边栏及 `docs/.vitepress/contribute.config.ts` 投稿列表保持同步，防止新增或删除页面后遗漏索引。
 
 更详细的写作规范与征集方向，请参阅站内「[贡献指南](./docs/前言/贡献指南.md)」与「[征集](./docs/前言/征集.md)」。
 
