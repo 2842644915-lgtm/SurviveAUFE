@@ -128,36 +128,106 @@ jobs:
               regex: /<script\b/gi,
               message: '禁止在 Markdown 中嵌入 <script> 标签',
               mask: (m) => m,
+              skipInCode: true,
             },
             {
               name: 'XSS_JAVASCRIPT_URI',
               regex: /javascript\s*:/gi,
               message: '禁止使用 javascript: 协议链接',
               mask: (m) => m,
+              skipInCode: true,
             },
             {
               name: 'UNMASKED_PHONE_NUMBER',
               regex: /(?<!\d)1[3-9]\d{9}(?!\d)/g,
               message: '检测到疑似未脱敏的 11 位个人手机号，请脱敏（如 138****0000）或移除后重试',
               mask: (m) => `${m.slice(0, 3)}****${m.slice(7)}`,
+              skipInCode: false,
             },
             {
               name: 'UNMASKED_ID_CARD',
               regex: /(?<!\d)[1-9]\d{5}(?:18|19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx](?!\d)/g,
               message: '检测到疑似未脱敏的 18 位身份证号，严禁公开个人证件信息，请移除后重试',
               mask: (m) => `${m.slice(0, 4)}**********${m.slice(14)}`,
+              skipInCode: false,
             },
           ];
+
+          function stripBalancedInlineCode(line) {
+            let out = '';
+            let i = 0;
+            while (i < line.length) {
+              if (line[i] === '`') {
+                let tickLen = 0;
+                while (i + tickLen < line.length && line[i + tickLen] === '`') tickLen += 1;
+                let j = i + tickLen;
+                let foundClose = false;
+                while (j < line.length) {
+                  if (line[j] === '`') {
+                    let closeLen = 0;
+                    while (j + closeLen < line.length && line[j + closeLen] === '`') closeLen += 1;
+                    if (closeLen === tickLen) {
+                      i = j + closeLen;
+                      foundClose = true;
+                      break;
+                    }
+                    j += closeLen;
+                  } else {
+                    j += 1;
+                  }
+                }
+                if (foundClose) {
+                  out += ' ';
+                  continue;
+                }
+                out += line.slice(i, i + tickLen);
+                i += tickLen;
+                continue;
+              }
+              out += line[i];
+              i += 1;
+            }
+            return out;
+          }
+
+          function findClosedFenceLines(lines) {
+            const inClosedFence = new Array(lines.length).fill(false);
+            let openFence = null;
+            for (let i = 0; i < lines.length; i += 1) {
+              const trimmed = lines[i].trim();
+              const match = trimmed.match(/^(```+|~~~+)/);
+              if (!openFence) {
+                if (match) {
+                  openFence = { char: match[1][0], len: match[1].length, startIdx: i };
+                }
+              } else if (
+                match &&
+                match[1][0] === openFence.char &&
+                match[1].length >= openFence.len &&
+                trimmed.slice(match[1].length).trim() === ''
+              ) {
+                for (let k = openFence.startIdx; k <= i; k += 1) {
+                  inClosedFence[k] = true;
+                }
+                openFence = null;
+              }
+            }
+            return inClosedFence;
+          }
 
           const violations = [];
           for (const file of changedMd) {
             const content = fs.readFileSync(file, 'utf8');
             const lines = content.split(/\r?\n/);
+            const inClosedFence = findClosedFenceLines(lines);
             lines.forEach((line, idx) => {
+              const sanitized = inClosedFence[idx] ? '' : stripBalancedInlineCode(line);
               for (const rule of rules) {
+                const targetLine = rule.skipInCode ? sanitized : line;
+                if (!targetLine) continue;
                 rule.regex.lastIndex = 0;
                 let match;
-                while ((match = rule.regex.exec(line)) !== null) {
+                while ((match = rule.regex.exec(targetLine)) !== null) {
                   violations.push({
                     file,
                     line: idx + 1,
