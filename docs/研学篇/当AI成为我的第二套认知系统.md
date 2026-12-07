@@ -1,4 +1,4 @@
-# 当 AI 成为我的第二套认知系统：一个本科生的人机协作实践
+# 当 AI 成为我的第二套认知系统
 
 *AI Collaboration Playbook · Junyu Li*
 
