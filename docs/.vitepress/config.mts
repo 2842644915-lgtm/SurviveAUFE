@@ -1,12 +1,33 @@
 import { defineConfig } from 'vitepress'
 
+const SITE_ORIGIN = 'https://b1ue13e.github.io'
+const SITE_BASE = '/SurviveAUFE/'
+
+function resolveCanonicalUrl(relativePath: string): string {
+  const normalized = relativePath.replace(/\\/g, '/')
+  let routePath = '/'
+  if (normalized === 'index.md') {
+    routePath = '/'
+  } else if (normalized.endsWith('/index.md')) {
+    routePath = `/${normalized.slice(0, -'index.md'.length)}`
+  } else {
+    routePath = `/${normalized.replace(/\.md$/, '')}`
+  }
+  const encodedPath = encodeURI(routePath.replace(/^\/+/, ''))
+  return `${SITE_ORIGIN}${SITE_BASE}${encodedPath}`
+}
+
 export default defineConfig({
   lang: 'zh-CN',
-  base: '/SurviveAUFE/',
+  base: SITE_BASE,
   appearance: true,
   cleanUrls: true,
   lastUpdated: true,
   ignoreDeadLinks: false,
+
+  sitemap: {
+    hostname: `${SITE_ORIGIN}${SITE_BASE}`,
+  },
 
   title: 'SurviveAUFE',
   description: '安徽财经大学生存指南：更适合安财学子的生存指南。',
@@ -15,6 +36,24 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/SurviveAUFE/favicon.svg' }],
     ['meta', { name: 'theme-color', content: '#0B4F8A' }],
   ],
+
+  transformHead(context) {
+    if (context.pageData.isNotFound) return []
+    const canonicalUrl = resolveCanonicalUrl(context.pageData.relativePath)
+    const ogTitle = context.title || context.siteData.title
+    const ogDescription = context.description || context.siteData.description
+    const ogType = context.pageData.relativePath === 'index.md' ? 'website' : 'article'
+
+    return [
+      ['link', { rel: 'canonical', href: canonicalUrl }],
+      ['meta', { property: 'og:type', content: ogType }],
+      ['meta', { property: 'og:site_name', content: context.siteData.title }],
+      ['meta', { property: 'og:locale', content: 'zh_CN' }],
+      ['meta', { property: 'og:title', content: ogTitle }],
+      ['meta', { property: 'og:description', content: ogDescription }],
+      ['meta', { property: 'og:url', content: canonicalUrl }],
+    ]
+  },
 
   markdown: {
     image: {
@@ -244,6 +283,30 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        miniSearch: {
+          options: {
+            tokenize: (text) => {
+              const s = String(text).toLowerCase()
+              if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+                const segmenter = new Intl.Segmenter('zh-CN', { granularity: 'word' })
+                const tokens = []
+                for (const item of segmenter.segment(s)) {
+                  if (item.isWordLike) {
+                    tokens.push(item.segment)
+                  }
+                }
+                return tokens
+              }
+              return s.split(/[\s\p{P}]+/u).filter(Boolean)
+            },
+          },
+          searchOptions: {
+            fuzzy: 0.2,
+            prefix: true,
+            combineWith: 'AND',
+            boost: { title: 4, text: 2, titles: 1 },
+          },
+        },
         translations: {
           button: {
             buttonText: '搜索文档',
