@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "SurviveAUFE：安徽财经大学生存指南——更适合安财学子的生存指南。",
+  "description": "SurviveAUFE：安徽财经大学生存指南，更适合安财学子的生存指南。",
   "scripts": {
     "dev": "vitepress dev docs",
     "build": "vitepress build docs",
